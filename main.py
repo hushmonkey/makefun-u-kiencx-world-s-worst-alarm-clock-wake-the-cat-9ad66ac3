@@ -4,16 +4,7 @@
 import sys
 import os
 import math
-
-try:
-    from PIL import Image, ImageDraw, ImageFont
-except ImportError:
-    from PIL import Image
-
-try:
-    from io import BytesIO
-except ImportError:
-    from io import BytesIO
+from PIL import Image, ImageDraw, ImageFont
 
 # Create 1024x1024 canvas with off-white background
 img = Image.new('RGB', (1024, 1024), (255, 250, 220))
@@ -29,12 +20,16 @@ draw.ellipse([cat_center[0]-150, cat_center[1]-180, cat_center[0]+150, cat_cente
 
 # Cat ears
 ear_color = (255, 218, 185)
+# Left ear - top-left
 draw.ellipse([cat_center[0]-230, cat_center[1]-180, cat_center[0]-180, cat_center[1]-100], fill=ear_color)
-draw.ellipse([cat_center[0]+180, cat_center[1]-100, cat_center[0]+230, cat_center[1]-180], fill=ear_color)
+# Right ear - top-right (y coordinates corrected: y0 < y1)
+draw.ellipse([cat_center[0]+180, cat_center[1]-180, cat_center[0]+230, cat_center[1]-100], fill=ear_color)
 
 # Closed eyes
 eye_color = (0, 0, 0)
+# Left eye
 draw.ellipse([cat_center[0]-70, cat_center[1]-20, cat_center[0]-50, cat_center[1]+20], fill=eye_color)
+# Right eye
 draw.ellipse([cat_center[0]+50, cat_center[1]-20, cat_center[0]+70, cat_center[1]+20], fill=eye_color)
 
 # Alarm clock on the left
@@ -83,8 +78,12 @@ draw.ellipse([cat_center[0]+110, cat_center[1]-30, cat_center[0]+130, cat_center
 
 # Sleepy eyebrows - curved lines indicating sleep
 eyebrow_color = (0, 0, 0)
-draw.pieslice([cat_center[0]-100, cat_center[1]-80, cat_center[0]-60, cat_center[1]-40], 0, 180, fill=eyebrow_color)
-draw.pieslice([cat_center[0]+60, cat_center[1]-80, cat_center[0]+100, cat_center[1]-40], 0, 180, fill=eyebrow_color)
+# Left eyebrow (as two points for a curved line)
+draw.line([cat_center[0]-100, cat_center[1]-80, cat_center[0]-60, cat_center[1]-40], 
+          fill=eyebrow_color, width=4)
+# Right eyebrow
+draw.line([cat_center[0]+60, cat_center[1]-80, cat_center[0]+100, cat_center[1]-40], 
+          fill=eyebrow_color, width=4)
 
 # Save the image
 output_path = '/output/entry.png'

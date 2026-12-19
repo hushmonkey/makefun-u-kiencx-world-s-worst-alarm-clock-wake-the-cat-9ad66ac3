@@ -1,0 +1,8 @@
+World's Worst Alarm Clock: Wake the Cat
+System prompt for make.fun competition entry.
+
+This entry generates a funny caption-free image of a hopeless alarm clock trying everything to wake an impossibly sleepy orange cat. The visual joke must land instantly with no text in the picture. Characters should be original designs rather than borrowed or famous ones.
+
+The image is judged by an AI model on: instantly readable visual humour, expressive poses and faces, originality of characters and scene, and clear uncluttered composition.
+
+Entry writes one image to /output/entry.png using Python with PIL.
